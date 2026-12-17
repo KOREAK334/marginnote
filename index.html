@@ -70,6 +70,8 @@ footer{padding:24px max(16px,calc((100% - 1200px)/2));font-size:13px;color:var(-
           <option value="kream5">크림 일반 상품 (최고 등급 5.5%)</option>
           <option value="bunjang">번개장터 일반 상점 (6%)</option>
           <option value="daangn">당근 직거래 (0%)</option>
+          <option value="smart">네이버 스마트스토어 (영세 약 4.95%)</option>
+          <option value="coupang">쿠팡 마켓플레이스 의류·잡화 (약 10.5%)</option>
           <option value="custom">직접 입력</option>
         </select>
       </label>
@@ -115,7 +117,7 @@ footer{padding:24px max(16px,calc((100% - 1200px)/2));font-size:13px;color:var(-
 <script>
 {
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf2l-QgFFgGYHd8eT8oDrDDCkSfZCmzUu_o5CawUBNbKCfsdg/viewform";
-const P = {kream1:[6,2500],kream5:[5.5,2500],bunjang:[6,0],daangn:[0,0]};
+const P = {kream1:[6,2500],kream5:[5.5,2500],bunjang:[6,0],daangn:[0,0],smart:[4.95,0],coupang:[10.5,0]};
 const $ = id => document.getElementById(id);
 const num = id => Number(String($(id).value).replace(/[^0-9.]/g,'')) || 0;
 const won = n => (n<0?'-':'') + Math.round(Math.abs(n)).toLocaleString('ko-KR') + '원';
