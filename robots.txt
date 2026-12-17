@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koreak334.github.io/marginnote/sitemap.xml

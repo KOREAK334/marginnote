@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크림 수수료 계산기 (2026) · 판매 수수료·정산금액·순수익 | 마진노트</title>
+<meta name="description" content="2026년 3월 인상된 크림(KREAM) 판매 수수료 5.5~6% + 기본 2,500원 기준으로 정산 금액과 순수익, 목표 수익을 위한 최소 판매가를 바로 계산하세요.">
+<link rel="canonical" href="https://koreak334.github.io/marginnote/kream-fee/">
+<meta property="og:type" content="website"><meta property="og:title" content="크림 수수료 계산기 (2026) · 판매 수수료·정산금액·순수익 | 마진노트"><meta property="og:description" content="2026년 3월 인상된 크림(KREAM) 판매 수수료 5.5~6% + 기본 2,500원 기준으로 정산 금액과 순수익, 목표 수익을 위한 최소 판매가를 바로 계산하세요."><meta property="og:url" content="https://koreak334.github.io/marginnote/kream-fee/">
+<link rel="icon" href="https://koreak334.github.io/marginnote/app/favicon.ico">
+<style>
+:root{--bg:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--ink:#0a2540;--mute:#4b6582;--line:#d5e3ef;--band:#f3f8fc;--pos:#0a7d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--band);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,-apple-system,sans-serif}
+header{background:var(--bg);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px max(16px,calc((100% - 760px)/2))}
+header a{color:var(--sky);text-decoration:none;font-weight:700}
+header b a{color:#fff}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px;box-shadow:0 8px 30px #0a254014}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+input,select{width:100%;margin-top:4px;min-height:46px;font:17px system-ui,sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:right}
+select{text-align:left}
+.full{grid-column:1/-1}
+.out{margin-top:16px;border-top:1.5px solid var(--line);padding-top:14px}
+.row{display:flex;justify-content:space-between;padding:4px 0;color:var(--mute)}.row b{color:var(--ink)}
+.net{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding:12px 14px;border-radius:12px;background:#eef6fb}
+.net span{font-weight:700}.net strong{font-size:30px}
+.pos{color:var(--pos)}.neg{color:var(--pink)}
+.min{margin-top:10px;font-size:15px;color:var(--mute)}.min b{color:var(--ink)}
+h2{font-size:21px;margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}th{background:#e9f2f9}
+.cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:15px 20px;margin:14px 0 6px}
+.cta.alt{background:var(--bg)}
+.box{background:var(--bg);color:#fff;border-radius:18px;padding:22px}.box p{color:#cfe4f5;margin:6px 0 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--mute)}
+small.note{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "크림 판매 수수료는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 3월 2일부터 일반 상품 기준 판매자 등급에 따라 5.5~6%이고, 건당 기본 수수료 2,500원이 붙어요. 1단계 판매자는 6%, 5단계 판매자는 5.5%예요."}}, {"@type": "Question", "name": "20만원에 팔면 수수료가 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "1단계 판매자 기준 200,000원 × 6% = 12,000원에 기본 수수료 2,500원을 더해 14,500원이에요. 정산 예상액은 185,500원이에요."}}, {"@type": "Question", "name": "배송비도 빼야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "크림에 보낼 때 내가 낸 택배비가 있다면 순수익에서 빼야 해요. 계산기의 '내가 낸 배송비' 칸에 넣으면 같이 계산돼요."}}, {"@type": "Question", "name": "본전 가격은 어떻게 알아요?", "acceptedAnswer": {"@type": "Answer", "text": "매입가를 넣고 목표 순수익을 0원으로 바꾸면, 손해를 보지 않는 최소 판매가가 나와요."}}]}</script>
+</head><body>
+<header><b><a href="https://koreak334.github.io/marginnote/">마진노트</a></b><a href="https://docs.google.com/forms/d/e/1FAIpQLSf2l-QgFFgGYHd8eT8oDrDDCkSfZCmzUu_o5CawUBNbKCfsdg/viewform" target="_blank" rel="noopener">앱 사전 신청</a></header>
+<main>
+<h1>크림 수수료 계산기 (2026)</h1>
+<p class="lead">판매가와 매입가만 넣으면 크림 판매 수수료, 정산 예상액, 진짜 순수익이 바로 나와요. 2026년 3월 2일부터 적용된 새 수수료 기준이에요.</p>
+<div class="card">
+<div class="grid">
+<div class="full"><label for="plan">판매자 등급·유형</label><select id="plan"><option value="k1">일반 상품 · 1단계 판매자 (6% + 2,500원)</option><option value="k5">일반 상품 · 5단계 판매자 (5.5% + 2,500원)</option><option value="kc">일반 상품 · 2~4단계 (직접 수정 필요, 예시 5.75%)</option></select></div>
+<div><label for="buy">매입가</label><input id="buy" inputmode="numeric" placeholder="0"></div>
+<div><label for="sell">판매가</label><input id="sell" inputmode="numeric" placeholder="0"></div>
+<div><label for="ship">내가 낸 배송비</label><input id="ship" inputmode="numeric" value="0"></div>
+<div><label for="goal">목표 순수익</label><input id="goal" inputmode="numeric" value="10,000"></div>
+</div>
+<div class="out">
+<div class="row"><span>수수료율</span><b id="o-rate"></b></div>
+<div class="row"><span>수수료</span><b id="o-fee"></b></div>
+<div class="row"><span>정산 예상액</span><b id="o-pay"></b></div>
+<div class="net"><span>순수익</span><strong id="o-net">0원</strong></div>
+<div class="row"><span></span><span id="o-mg"></span></div>
+<div class="min" id="o-min"></div>
+</div>
+<small class="note">수수료는 10원 미만을 버리고 계산했어요. 실제 정산액은 프로모션·쿠폰 등에 따라 조금 다를 수 있어요.</small>
+</div>
+<div class="box"><b>매번 계산하기 귀찮다면</b><p>산 것과 판 것만 기록하면 수수료·배송비를 뺀 순수익, 이번 달 수익, 오래 묵은 재고까지 자동으로 정리해 주는 리셀 장부 앱 '마진노트'를 준비하고 있어요. 사전 신청하면 출시 때 Pro 1개월 무료.</p>
+<a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSf2l-QgFFgGYHd8eT8oDrDDCkSfZCmzUu_o5CawUBNbKCfsdg/viewform" target="_blank" rel="noopener">사전 신청하고 Pro 1개월 무료 받기</a>
+<a class="cta alt" href="https://koreak334.github.io/marginnote/app/" target="_blank" rel="noopener">앱 미리 써보기</a></div>
+<h2>크림 수수료 변경 정리</h2>
+<table><tr><th>구분</th><th>2026년 3월 1일까지</th><th>2026년 3월 2일부터</th></tr>
+<tr><td>일반 상품 판매 수수료</td><td>3.5~4%</td><td>5.5~6% (판매자 등급별)</td></tr>
+<tr><td>1단계 판매자 (정산 200만원 미만)</td><td>4%</td><td>6%</td></tr>
+<tr><td>5단계 판매자 (정산 6천만원 이상)</td><td>3.5%</td><td>5.5%</td></tr>
+<tr><td>기본 수수료 (건당)</td><td>5,000원</td><td>2,500원</td></tr></table>
+<small class="note">출처: <a href="https://www.mt.co.kr/tech/2026/02/04/2026020410024549619" target="_blank" rel="noopener">머니투데이, 2026.2.4</a>. 2~4단계 비율은 크림 판매자 센터에서 확인하세요.</small>
+<h2>자주 묻는 질문</h2>
+<details><summary>크림 판매 수수료는 얼마인가요?</summary><p>2026년 3월 2일부터 일반 상품 기준 판매자 등급에 따라 5.5~6%이고, 건당 기본 수수료 2,500원이 붙어요. 1단계 판매자는 6%, 5단계 판매자는 5.5%예요.</p></details><details><summary>20만원에 팔면 수수료가 얼마예요?</summary><p>1단계 판매자 기준 200,000원 × 6% = 12,000원에 기본 수수료 2,500원을 더해 14,500원이에요. 정산 예상액은 185,500원이에요.</p></details><details><summary>배송비도 빼야 하나요?</summary><p>크림에 보낼 때 내가 낸 택배비가 있다면 순수익에서 빼야 해요. 계산기의 '내가 낸 배송비' 칸에 넣으면 같이 계산돼요.</p></details><details><summary>본전 가격은 어떻게 알아요?</summary><p>매입가를 넣고 목표 순수익을 0원으로 바꾸면, 손해를 보지 않는 최소 판매가가 나와요.</p></details>
+<h2>다른 계산기</h2>
+<p><a href="https://koreak334.github.io/marginnote/kream-fee/">크림 수수료 계산기</a> · <a href="https://koreak334.github.io/marginnote/bunjang-fee/">번개장터 수수료 계산기</a> · <a href="https://koreak334.github.io/marginnote/">리셀 순수익 계산기 (전체 플랫폼)</a></p>
+</main>
+<footer>마진노트 · 에이블텍 · 수수료 정보는 2026년 12월 기준 공개 자료를 바탕으로 했어요. 플랫폼 정책이 바뀌면 다를 수 있어요.</footer>
+
+<script>
+(function(){
+const P={"k1": [6, 2500], "k5": [5.5, 2500], "kc": [5.75, 2500]};
+const $=id=>document.getElementById(id);
+const n=v=>parseInt(String(v).replace(/[^0-9]/g,''))||0;
+const w=v=>(v<0?'-':'')+Math.abs(Math.round(v)).toLocaleString('ko-KR')+'원';
+function fmt(e){const c=n(e.target.value);e.target.value=c?c.toLocaleString('ko-KR'):'';calc()}
+function fee(price,p){return price>0?Math.floor(price*p[0]/100/10)*10+p[1]:0}
+function calc(){
+ const p=P[$('plan').value],buy=n($('buy').value),sell=n($('sell').value),ship=n($('ship').value),goal=n($('goal').value);
+ const f=fee(sell,p),net=sell-f-buy-ship;
+ $('o-fee').textContent='- '+w(f);$('o-rate').textContent=p[0]+'%'+(p[1]?' + '+p[1].toLocaleString('ko-KR')+'원':'');
+ $('o-pay').textContent=w(sell-f);
+ const el=$('o-net');el.textContent=(net>0?'+':'')+w(net);el.className=net>0?'pos':net<0?'neg':'';
+ $('o-mg').textContent=buy>0&&sell>0?'매입가 대비 '+(net/buy*100).toFixed(1)+'%':'';
+ if(buy>0){let m=Math.ceil((buy+ship+p[1]+goal)/(1-p[0]/100)/100)*100;while(m-fee(m,p)-buy-ship<goal)m+=100;$('o-min').innerHTML=w(goal)+' 남기려면 <b>'+w(m)+'</b> 이상에 팔아야 해요';}else $('o-min').textContent='';
+}
+['buy','sell','ship','goal'].forEach(i=>$(i).addEventListener('input',fmt));$('plan').addEventListener('change',calc);
+document.querySelectorAll('a[data-ev]').forEach(a=>a.addEventListener('click',()=>{}));
+calc();
+})();
+</script>
+</body></html>
