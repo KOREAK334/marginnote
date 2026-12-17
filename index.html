@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마진노트 리셀 순수익 계산기</title>
+<meta name="claude:search" content="크림, 번개장터, 당근 리셀러를 위한 무료 순수익 계산기와 앱 사전 신청 페이지입니다. 매입가와 판매가를 넣으면 플랫폼 수수료와 배송비를 뺀 순수익, 마진율, 목표 수익을 위한 최소 판매가를 바로 보여줍니다. 짙은 남색 바탕에 하늘색과 분홍 포인트를 쓴 랜딩 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--card:light-dark(#fff,#10304f);--cink:light-dark(#0a2540,#fff);--line:light-dark(#d5e3ef,#2b4d70);--mute:light-dark(#4b6582,#a9c3dc);--band:light-dark(#f3f8fc,#0d2c4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--band);color:var(--cink);font:16px/1.6 "Noto Sans KR","Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Hanken Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+header,.hero{background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,calc((100% - 1200px)/2))}
+header b{font-size:18px}header a{color:var(--sky);text-decoration:none;font-weight:500}
+.hero{padding:24px max(16px,calc((100% - 1200px)/2)) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 16px;font-weight:700;letter-spacing:-.02em}
+.hero p{color:#cfe4f5;font-size:17px;max-width:30em;margin:0 0 24px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.cta:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.calc{background:var(--card);color:var(--cink);border-radius:20px;padding:24px;box-shadow:0 20px 60px #0005}
+.calc h2{margin:0 0 4px;font-size:20px}.calc small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:16px 0}
+label{display:block;font-size:14px;color:var(--mute);font-weight:500}
+input,select{width:100%;margin-top:4px;min-height:44px;font:16px "Hanken Grotesk","Noto Sans KR",sans-serif;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--cink)}
+.full{grid-column:1/-1}
+.out{border-top:1.5px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.out div{font-size:14px;color:var(--mute)}.out strong{display:block;font-size:20px;color:var(--cink)}
+.big{grid-column:1/-1}.big strong{font-size:44px;line-height:1.1}
+.pos{color:light-dark(#0a7d4f,#6ee7b0)!important}.neg{color:var(--pink)!important}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:6px 0 2px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+section{padding:56px max(16px,calc((100% - 1200px)/2))}
+section h2{font-size:clamp(26px,3.5vw,36px);line-height:1.2;margin:0 0 24px;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps div{border-top:3px solid var(--bg);padding-top:16px}
+:root[data-theme=dark] .steps div{border-color:var(--sky)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps div{border-color:var(--sky)}}
+.steps h3{margin:0 0 8px;font-size:18px}.steps p{margin:0;color:var(--mute)}
+.join{background:var(--bg);color:var(--ink);text-align:center}
+.join p{color:#cfe4f5;max-width:34em;margin:0 auto 24px}
+.price{font-size:15px;color:var(--sky);margin-top:16px}
+footer{padding:24px max(16px,calc((100% - 1200px)/2));font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.grid,.out{grid-template-columns:minmax(0,1fr)}.calc{padding:18px}}
+</style>
+</head>
+<body>
+<header><b>마진노트</b><a href="#join">사전 신청</a></header>
+
+<div class="hero">
+  <div>
+    <h1>수수료 떼고 진짜 얼마 남는지, 3초면 나옵니다</h1>
+    <p>크림 수수료가 올랐고 등급마다 다릅니다. 매입가와 판매가만 넣으면 플랫폼 수수료와 배송비를 뺀 순수익을 바로 계산합니다. 무료이고 가입도 필요 없습니다.</p>
+    <a class="cta" href="#join">앱 출시 알림 받기</a>
+  </div>
+
+  <form class="calc" id="calc" autocomplete="off">
+    <h2>리셀 순수익 계산기</h2>
+    <small>수수료율은 2026년 12월 기준 참고값입니다. 정산 화면에서 꼭 확인하세요.</small>
+    <div class="grid">
+      <label class="full">판매 플랫폼
+        <select id="plat">
+          <option value="kream1">크림 일반 상품 (최저 등급 6%)</option>
+          <option value="kream5">크림 일반 상품 (최고 등급 5.5%)</option>
+          <option value="bunjang">번개장터 일반 상점 (6%)</option>
+          <option value="daangn">당근 직거래 (0%)</option>
+          <option value="custom">직접 입력</option>
+        </select>
+      </label>
+      <label>매입가 (원)<input id="buy" class="num" inputmode="numeric" value="189,000"></label>
+      <label>판매가 (원)<input id="sell" class="num" inputmode="numeric" value="259,000"></label>
+      <label>수수료율 (%)<input id="rate" class="num" inputmode="decimal" value="6"></label>
+      <label>고정 수수료 (원)<input id="fixed" class="num" inputmode="numeric" value="2,500"></label>
+      <label>배송·포장비 (원)<input id="ship" class="num" inputmode="numeric" value="4,000"></label>
+      <label>목표 순수익 (원)<input id="goal" class="num" inputmode="numeric" value="40,000"></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="big">순수익<strong class="num" id="net">0원</strong></div>
+      <div>플랫폼 수수료<strong class="num" id="fee">0원</strong></div>
+      <div>마진율 (매입가 대비)<strong class="num" id="margin">0%</strong></div>
+      <div>정산 예정액<strong class="num" id="payout">0원</strong></div>
+      <div>목표 수익 최소 판매가<strong class="num" id="minp">0원</strong></div>
+      <div class="full" style="grid-column:1/-1">판매가가 어디로 가는지
+        <div class="bar" id="bar"></div>
+        <div class="legend"><span style="--c:#8fd3ff">매입가</span><span style="--c:#ff5c8a">수수료</span><span style="--c:#9aa8b8">배송·포장</span><span style="--c:#2bb673">순수익</span></div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<section>
+  <h2>앱으로 나오면 이것까지 해 드립니다</h2>
+  <div class="steps">
+    <div><h3>판매 화면 캡처 한 장으로 기록</h3><p>크림·번개장터 판매 완료 화면을 올리면 상품명, 사이즈, 금액을 자동으로 읽어 장부에 넣습니다.</p></div>
+    <div><h3>묵은 재고와 이번 달 수익</h3><p>30·60·90일 넘게 안 팔린 재고, 이번 달 매출과 순수익을 첫 화면에서 바로 봅니다.</p></div>
+    <div><h3>세금 신고용 엑셀</h3><p>1년치 매입·판매·수수료 내역을 엑셀로 내려받아 종합소득세 신고 때 바로 씁니다.</p></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2>출시 알림을 받아 보세요</h2>
+  <p>2027년 2월 출시를 준비하고 있습니다. 사전 신청하신 분께 출시 소식과 첫 3개월 할인 혜택을 가장 먼저 보내 드립니다.</p>
+  <a class="cta" id="formlink" href="#join">사전 신청하기</a>
+  <div class="price">출시 예정가: 재고 10개까지 무료, Pro 월 5,900원</div>
+</section>
+
+<footer>마진노트는 크림, 번개장터, 당근과 관련 없는 독립 서비스입니다. 계산 결과는 참고용이며 실제 정산 금액은 각 플랫폼 기준을 따릅니다.</footer>
+
+<script>
+{
+const FORM_URL = "";
+const P = {kream1:[6,2500],kream5:[5.5,2500],bunjang:[6,0],daangn:[0,0]};
+const $ = id => document.getElementById(id);
+const num = id => Number(String($(id).value).replace(/[^0-9.]/g,'')) || 0;
+const won = n => (n<0?'-':'') + Math.round(Math.abs(n)).toLocaleString('ko-KR') + '원';
+const fmt = e => { if (e.target.id==='rate') return; const v = String(e.target.value).replace(/[^0-9]/g,''); e.target.value = v ? Number(v).toLocaleString('ko-KR') : ''; };
+function calc(){
+  const buy=num('buy'), sell=num('sell'), rate=num('rate')/100, fixed=num('fixed'), ship=num('ship'), goal=num('goal');
+  const fee = Math.floor((sell*rate + fixed)/10)*10;
+  const payout = sell - fee;
+  const net = payout - buy - ship;
+  const minp = rate < 1 ? Math.ceil((buy + ship + fixed + goal)/(1-rate)/100)*100 : 0;
+  $('fee').textContent = won(fee);
+  $('payout').textContent = won(payout);
+  $('net').textContent = won(net);
+  $('net').className = 'num ' + (net>=0?'pos':'neg');
+  $('margin').textContent = buy ? (net/buy*100).toFixed(1)+'%' : '-';
+  $('minp').textContent = won(minp);
+  const parts = [[buy,'#8fd3ff'],[fee,'#ff5c8a'],[ship,'#9aa8b8'],[Math.max(net,0),'#2bb673']];
+  const total = parts.reduce((s,p)=>s+p[0],0) || 1;
+  $('bar').innerHTML = parts.map(p=>'<i style="width:'+(p[0]/total*100).toFixed(2)+'%;background:'+p[1]+'"></i>').join('');
+}
+$('plat').addEventListener('change', e => { const p = P[e.target.value]; if (p){ $('rate').value = p[0]; $('fixed').value = p[1].toLocaleString('ko-KR'); } calc(); });
+document.querySelectorAll('#calc input').forEach(i => i.addEventListener('input', e => { fmt(e); if (e.target.id==='rate'||e.target.id==='fixed') $('plat').value='custom'; calc(); }));
+$('calc').addEventListener('submit', e => e.preventDefault());
+if (FORM_URL.startsWith('https://')) $('formlink').href = FORM_URL;
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
